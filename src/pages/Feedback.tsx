@@ -1,22 +1,22 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import PageShell from "@/components/PageShell";
+import BookButton from "@/components/BookButton";
 import { useLanguage } from "@/components/LanguageProvider";
-import { testimonials, publicTestimonials, visibleFeedbackCategories } from "@/data/testimonials";
+import { testimonials, publicTestimonials, visibleFeedbackTopics, topicOf } from "@/data/testimonials";
 import { FeedbackCard } from "@/components/FeedbackSection";
-import { Link } from "react-router-dom";
-import { ArrowLeft, MessageSquare } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export default function Feedback() {
-  const { english } = useLanguage();
+  const { t } = useLanguage();
   const items = publicTestimonials(testimonials);
-  return <><Header /><main className="pt-32 min-h-[80dvh]">
-    <div className="page-width pb-12"><Button asChild variant="link" className="px-0"><Link to="/"><ArrowLeft />{english ? "Home" : "返回首页"}</Link></Button>
-      <p className="eyebrow mt-8">CLIENT VOICES</p><h1 className="page-title">{english ? "Client feedback" : "客户反馈"}</h1>
-      <p className="text-muted-foreground mt-5 leading-7">{english ? "Shared with permission. Personal details remain private." : "经客户许可分享，隐去个人信息，保留真实原话。"}</p>
-    </div>
-    <div className="feedback-surface section-space"><div className="page-width">
-      {!items.length ? <div className="py-10 text-center"><MessageSquare className="w-8 h-8 text-primary mx-auto mb-6" /><h2 className="text-xl">{english ? "Client stories will be shared here" : "期待在这里分享真实的咨询体验"}</h2><p className="text-muted-foreground mt-4">{english ? "No public client materials are available yet." : "目前暂无获准公开的客户素材。"}</p></div> : visibleFeedbackCategories(testimonials).map(category => <section key={category.id} className="mb-12 last:mb-0"><h2 className="text-2xl mb-8">{english ? category.en : category.title}</h2><div className="grid md:grid-cols-2 gap-6">{items.filter(item => item.category === category.id).map(item => <FeedbackCard key={item.id} item={item} />)}</div></section>)}
-    </div></div>
-  </main><Footer /></>;
+  const topics = visibleFeedbackTopics(testimonials);
+  return <PageShell eyebrow="CLIENT TESTIMONIALS" zh="客户见证" en="Client Testimonials" introZh="经客户许可分享，隐去个人信息，保留真实原话与聊天截图。以下为个人体验，不代表对结果的承诺。" introEn="Shared with permission, with personal details removed, in the clients’ own words and original screenshots. These are personal experiences, not a promise of results.">
+    {topics.length > 1 && <nav aria-label={t("见证分类", "Topics")} className="border-b border-border"><ul className="page-width flex gap-x-7 gap-y-1 flex-wrap py-3 text-sm">{topics.map(topic => <li key={topic.id}><a className="footer-link" href={`#${topic.id}`}>{t(topic.title, topic.en)}</a></li>)}</ul></nav>}
+    {topics.map(topic => { const list = items.filter(item => topicOf(item) === topic.id); return <section key={topic.id} id={topic.id} className="section-space border-b border-border scroll-mt-20"><div className="page-width">
+      <div className="section-heading flex items-baseline justify-between gap-4"><h2>{t(topic.title, topic.en)}</h2><span className="font-heading text-primary/70 text-sm">{String(list.length).padStart(2, "0")}</span></div>
+      <div className="grid md:grid-cols-2 gap-6 items-start">{list.map(item => <FeedbackCard key={item.id} item={item} />)}</div>
+    </div></section>; })}
+    <section className="section-space text-center"><div className="page-width max-w-2xl">
+      <h2 className="section-title">{t("从你的问题开始。", "Begin with your own question.")}</h2>
+      <BookButton subject="咨询预约 / Consultation" className="mt-8 w-full sm:w-auto" />
+    </div></section>
+  </PageShell>;
 }

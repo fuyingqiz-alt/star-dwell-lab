@@ -423,3 +423,22 @@ export const feedbackCategories = [
 ] as const;
 export const publicTestimonials = (items: Testimonial[]) => items.filter(item => item.publicApproved && item.deidentified);
 export const visibleFeedbackCategories = (items: Testimonial[]) => feedbackCategories.filter(category => publicTestimonials(items).some(item => item.category === category.id));
+
+
+// Topic grouping used on the testimonials page. Topics without approved material are never shown.
+export type FeedbackTopic = "career" | "natal" | "annual" | "love" | "craft";
+export const feedbackTopics = [
+  { id: "career", title: "事业与决策", en: "Career & decisions" },
+  { id: "natal", title: "本命占星", en: "Natal astrology" },
+  { id: "annual", title: "年度运势", en: "Annual readings" },
+  { id: "love", title: "感情与关系", en: "Love & relationships" },
+  { id: "craft", title: "仪式与手作体验", en: "Rituals & creations" },
+] as const;
+const topicById: Record<string, FeedbackTopic> = {
+  "natal-chart-experience": "natal", "report-instant-reaction": "natal", "feels-accurate": "natal", "detailed-report": "natal", "so-accurate": "natal", "family-report-accurate": "natal",
+  "annual-forecast-verified": "annual", "returning-client-booking": "annual", "yearly-return": "annual",
+  "relationship-clarity": "love", "core-issue-insight": "love", "marriage-timing": "love", "tarot-accurate-repeat": "love", "romance-prediction": "love",
+  "new-order-3980": "craft",
+};
+export const topicOf = (item: Testimonial): FeedbackTopic => topicById[item.id] ?? (item.category === "craft" ? "craft" : "career");
+export const visibleFeedbackTopics = (items: Testimonial[]) => feedbackTopics.filter(topic => publicTestimonials(items).some(item => topicOf(item) === topic.id));

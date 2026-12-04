@@ -36,7 +36,8 @@ const DetailPageLayout = ({ children, backLabel }: DetailPageLayoutProps) => {
           </Link>
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="sm" onClick={toggle} aria-label={english ? "切换中文" : "Switch to English"} className="text-muted-foreground px-2">{english ? "中" : "EN"}</Button>
-            <Link to="/" className="flex items-center gap-2 text-sm text-silver hover:text-primary transition-colors duration-300">
+            <Button asChild size="sm"><Link to="/#contact">{english ? "Book" : "预约咨询"}</Link></Button>
+            <Link to="/" className="hidden sm:flex items-center gap-2 text-sm text-silver hover:text-primary transition-colors duration-300">
               <ArrowLeft className="w-4 h-4" />
               <span className="tracking-widest">{backLabel ?? (english ? "Back" : "返回首页")}</span>
             </Link>

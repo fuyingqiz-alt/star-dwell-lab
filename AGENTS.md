@@ -3,4 +3,9 @@
 - Store confirmed consultation offerings in one typed data module, so rendered prices and booking subjects cannot diverge.
 - Render testimonials only through the public, deidentified approval filter; never seed production testimonials with examples.
 - Use shared accessible image dialogs for testimonial screenshots and booking QR codes, so zoom behavior and keyboard dismissal remain consistent.
-- Keep this revision frontend-only with bilingual copy and contact links; no booking data is collected by the site.- Keep social platform links in one config module and render only entries with real URLs, so platforms can be added without touching layouts.
+- Keep this revision frontend-only with bilingual copy and contact links; no booking data is collected by the site.
+- Keep social platform links in one config module and render only entries with real URLs, so platforms can be added without touching layouts.
+- Render every booking CTA through the shared BookButton, so its label and destination stay uniform site-wide.
+- Keep navigation, ritual themes, apothecary series and the current seasonal feature in typed data modules, so a season or series can be swapped without touching layouts.
+- When a page is retired, redirect its route to the successor page instead of deleting the route, so shared links never 404.
+- Build new top-level pages on PageShell, so each one carries the header, the booking section and the footer.
