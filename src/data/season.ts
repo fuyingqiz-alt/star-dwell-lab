@@ -1,8 +1,11 @@
+import type { SabbatId } from "./wheel";
 import image from "@/assets/craft-candle.jpg";
 
 // The current seasonal feature. Replace this object to switch festivals; layouts read from it.
 // Only list what is confirmed — dates, prices, places and giveaway rules stay out until they are.
 export const season = {
+  /** Which festival of the wheel (src/data/wheel.ts) is current; it is highlighted in the festival list. */
+  sabbat: "yule" as SabbatId,
   eyebrow: "YULE",
   zh: "回归之光",
   en: "The Returning Light",

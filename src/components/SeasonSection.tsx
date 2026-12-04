@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { season } from "@/data/season";
 import { useLanguage } from "./LanguageProvider";
 import BookButton from "./BookButton";
@@ -15,7 +17,7 @@ export default function SeasonSection() {
       <p className="text-foreground/85 leading-8">{t(season.introZh, season.introEn)}</p>
       <ul className="mt-6 space-y-2.5 text-sm">{season.highlights.map(item => <li key={item.en} className="flex gap-3"><span className="text-primary" aria-hidden="true">✦</span>{t(item.zh, item.en)}</li>)}</ul>
       <p className="text-muted-foreground text-sm mt-6">{t(season.noteZh, season.noteEn)}</p>
-      <BookButton subject={`${season.eyebrow} · ${t(season.zh, season.en)}`} className="mt-7 w-full sm:w-auto" />
+      <div className="mt-7 flex flex-col sm:flex-row gap-3"><BookButton subject={`${season.eyebrow} · ${t(season.zh, season.en)}`} /><Button asChild variant="outline" size="lg" className="h-12"><Link to="/experiences#wheel">{t("八大庆典与新月满月", "The eight festivals & the moons")}</Link></Button></div>
     </div>
   </div></section>;
 }

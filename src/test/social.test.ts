@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { visibleSocialLinks, type SocialLink } from "@/data/social";
 import { consultations, extension, clarificationDays, bookLabel } from "@/data/consultations";
+import { sabbats, moons } from "@/data/wheel";
 import { testimonials, publicTestimonials, visibleFeedbackTopics, topicOf } from "@/data/testimonials";
 
 const price = (id: string) => consultations.find(c => c.id === id);
@@ -54,6 +55,12 @@ describe("rules", () => {
     const shown = visibleFeedbackTopics(testimonials).map(t => t.id);
     expect(shown).toEqual(["career", "natal", "annual", "love", "craft"]);
     expect(items.every(item => shown.includes(topicOf(item)))).toBe(true);
+  });
+  it("lists the eight solar festivals in calendar order, four solar points and four cross-quarter days", () => {
+    expect(sabbats.map(s => s.id)).toEqual(["yule", "imbolc", "ostara", "beltane", "litha", "lammas", "mabon", "samhain"]);
+    expect(sabbats.filter(s => s.kind === "solar").map(s => s.zh)).toEqual(["冬至", "春分", "夏至", "秋分"]);
+    expect(sabbats.filter(s => s.kind === "cross")).toHaveLength(4);
+    expect(moons.map(m => m.zh)).toEqual(["新月", "满月"]);
   });
   it("shows the brand links the owner provided, with tracking params stripped", () => {
     expect(visibleSocialLinks("brand").map(i => i.url)).toEqual([

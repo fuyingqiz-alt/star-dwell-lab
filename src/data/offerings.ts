@@ -1,6 +1,7 @@
 import talismans from "@/assets/product-talismans.jpg";
 import bottle from "@/assets/craft-witch-bottle.jpg";
 import candle from "@/assets/craft-candle.jpg";
+import { sabbats } from "./wheel";
 
 type Pair = { zh: string; en: string };
 
@@ -48,7 +49,7 @@ export const apothecarySeries: readonly Series[] = [
   { id: "seasonal", zh: "节令限定", en: "Seasonal Collection", image: candle, altZh: "节令草药蜡烛", altEn: "A seasonal herbal candle",
     introZh: "围绕自然周期、季节变化及不同文化节庆，设计具有节日意义的手作、祈愿与仪式体验。", introEn: "Creations, blessings and ritual experiences that follow the natural cycles, the turning seasons and festivals across cultures.",
     themesLabel: { zh: "主题包括", en: "Themes include" },
-    themes: [{ zh: "新月", en: "New Moon" }, { zh: "满月", en: "Full Moon" }, { zh: "春分", en: "Spring Equinox" }, { zh: "夏至", en: "Summer Solstice" }, { zh: "秋分", en: "Autumn Equinox" }, { zh: "冬至", en: "Winter Solstice / Yule" }, { zh: "萨温", en: "Samhain" }, { zh: "其他特色文化节庆", en: "Other cultural festivals" }],
+    themes: [{ zh: "每月新月", en: "New Moon, monthly" }, { zh: "每月满月", en: "Full Moon, monthly" }, ...sabbats.map(s => ({ zh: `${s.zh} ${s.name}`, en: s.name === s.en ? s.name : `${s.name} · ${s.en}` })), { zh: "其他特色文化节庆", en: "Other cultural festivals" }],
     forms: [{ zh: "季节限定草药瓶", en: "Seasonal herbal bottles" }, { zh: "香氛", en: "Fragrances" }, { zh: "蜡烛", en: "Candles" }, { zh: "祈愿礼盒", en: "Blessing gift sets" }, { zh: "节庆体验", en: "Festive experiences" }] },
 ];
 
