@@ -61,6 +61,7 @@ describe("rules", () => {
     expect(sabbats.filter(s => s.kind === "solar").map(s => s.zh)).toEqual(["冬至", "春分", "夏至", "秋分"]);
     expect(sabbats.filter(s => s.kind === "cross")).toHaveLength(4);
     expect(moons.map(m => m.zh)).toEqual(["新月", "满月"]);
+    expect(sabbats.every(s => s.image && s.themeZh && s.themeEn && s.fits.length > 0)).toBe(true);
   });
   it("shows the brand links the owner provided, with tracking params stripped", () => {
     expect(visibleSocialLinks("brand").map(i => i.url)).toEqual([

@@ -5,18 +5,20 @@ import BookButton from "./BookButton";
 
 /** The eight solar festivals and the monthly moons; the festival named in the season module is marked as current. */
 export default function WheelSection() {
-  const { t } = useLanguage();
+  const { english, t } = useLanguage();
   return <section id="wheel" className="section-space border-b border-border scroll-mt-20"><div className="page-width">
     <div className="section-heading"><p className="eyebrow">WHEEL OF THE YEAR</p><h2>{t("八大太阳庆典", "The eight solar festivals")}</h2><p className="text-muted-foreground mt-5 max-w-2xl leading-7">{t("一年里的四个二分二至，加上四个季节转换的节点，构成完整的年轮。星宅所的节令手作、祈愿与活动，都跟着这个节奏走。", "Two solstices and two equinoxes, with four cross-quarter festivals between them, make up the wheel of the year. Our seasonal creations, blessings and gatherings follow this rhythm.")}</p></div>
     <ol className="border-t border-border">
-      {sabbats.map(item => { const current = item.id === season.sabbat; return <li key={item.id} aria-current={current ? "true" : undefined} className={`grid gap-x-10 gap-y-2 md:grid-cols-[17rem_1fr] py-7 border-b border-border ${current ? "md:-mx-6 md:px-6 bg-primary/5" : ""}`}>
-        <div>
-          <h3 className="font-display text-2xl text-primary leading-tight">{item.name}</h3>
-          <p className="mt-1">{t(item.zh, item.en)}{current && <span className="ml-3 text-xs tracking-[0.2em] text-primary border border-primary/50 rounded-full px-2.5 py-0.5 align-middle">{t("当季", "NOW")}</span>}</p>
-        </div>
+      {sabbats.map(item => { const current = item.id === season.sabbat; return <li key={item.id} id={item.id} aria-current={current ? "true" : undefined} className="grid gap-x-12 gap-y-6 md:grid-cols-[minmax(0,24rem)_1fr] items-center py-10 md:py-12 border-b border-border scroll-mt-24">
+        <div className="image-card aspect-[4/3]"><img src={item.image} alt={t(item.altZh, item.altEn)} loading="lazy" className="w-full h-full object-cover" /></div>
         <div>
           <p className="text-xs tracking-[0.15em] text-muted-foreground">{t(item.whenZh, item.whenEn)} · {t(sabbatKinds[item.kind].zh, sabbatKinds[item.kind].en)}</p>
-          <p className="text-foreground/85 text-sm leading-7 mt-2 max-w-2xl">{t(item.descZh, item.descEn)}</p>
+          <h3 className="font-display text-3xl text-primary leading-tight mt-3">{item.name}{current && <span className="ml-3 font-sans text-xs tracking-[0.2em] border border-primary/50 rounded-full px-2.5 py-0.5 align-middle">{t("当季", "NOW")}</span>}</h3>
+          <p className="text-lg mt-1.5">{item.name === item.en && english ? "" : `${t(item.zh, item.en)}｜`}{t(item.themeZh, item.themeEn)}</p>
+          <p className="text-foreground/85 text-sm leading-7 mt-4 max-w-xl">{t(item.descZh, item.descEn)}</p>
+          <h4 className="text-sm text-primary mt-5">{t("适合", "A good time for")}</h4>
+          <ul className="mt-2.5 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">{item.fits.map(fit => <li key={fit.en} className="flex gap-2.5"><span className="text-primary" aria-hidden="true">✦</span>{t(fit.zh, fit.en)}</li>)}</ul>
+          <BookButton subject={`${item.name} · ${t(item.zh, item.en)}`} variant="link" className="px-0 h-11 mt-3" />
         </div>
       </li>; })}
     </ol>
